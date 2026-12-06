@@ -8,4 +8,4 @@ USERS_DIR := $(shell \
         dir=$$(dirname "$$dir"); \
     done \
 )
-include $(USERS_DIR)/Kawamashi/rules.mk
+include $(USERS_DIR)/kawamashi/rules.mk
