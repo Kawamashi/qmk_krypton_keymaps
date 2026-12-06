@@ -234,6 +234,10 @@ uint16_t get_combo_term(uint16_t combo_index, combo_t *combo) {
 
     switch (combo_index) {
         case ESC:
+        case R_BKSPC:
+        case DELETE:
+        case TAB:
+        case L_BKSPC:
             return 40;
         default:
             return COMBO_TERM;

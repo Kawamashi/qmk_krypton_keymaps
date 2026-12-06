@@ -396,7 +396,7 @@ bool should_oneshot_on_steroids_deactivate_layer(uint16_t keycode, uint8_t layer
 bool should_automatically_release_oneshot_on_steroids(uint16_t keycode, uint16_t oneshot, keyrecord_t* record) {
   switch (oneshot) {
     case OS_1DK:
-      if (keycode == PG_K) { return true; }
+      return true;
 
     default:
       return false;
