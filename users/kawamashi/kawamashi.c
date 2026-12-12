@@ -330,12 +330,13 @@ bool is_oneshot_on_steroids_custom_behavior(uint16_t keycode, keyrecord_t* recor
       }
       break;
 
-    case LT_REPT:
+    case LT_REPT: {
       const int8_t os_shift_state = get_oneshot_on_steroids_state(OS_SHFT);
       if (os_shift_state == 1 || os_shift_state == 3) {
         return toggle_modword(capsword, CAPSWORD, record);
       }
       break;
+    }
   }
   return true;
 }

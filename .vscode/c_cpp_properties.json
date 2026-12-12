@@ -1,0 +1,17 @@
+{
+    "configurations": [
+        {
+            "name": "QMK - Dasbob",
+            "compilerPath": "${env:HOME}/.local/share/qmk/bin/avr-gcc",
+            "compileCommands": [
+                "${env:HOME}/Documents/GitHub/qmk_firmware/compile_commands.json"
+            ],
+            "includePath": [
+                "${workspaceFolder}/**"
+            ],
+            "cStandard": "gnu11",
+            "cppStandard": "gnu++17"
+        }
+    ],
+    "version": 4
+}
