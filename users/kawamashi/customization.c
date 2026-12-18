@@ -17,6 +17,9 @@
 // Correction automatique
 
 #include "kawamashi.h"
+#include "keycodes.h"
+#include "propergol_keycodes.h"
+#include "quantum.h"
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
@@ -196,7 +199,8 @@ enum combos {
   PANIC,
   ALTTAB,
   ALTESC,
-  L_SPACE
+  L_SPACE,
+  WORKSPC
 };
 
 const uint16_t PROGMEM del_combo_d[]   = {I(PG_T), M(PG_S),          COMBO_END};
@@ -212,21 +216,23 @@ const uint16_t PROGMEM panic_combo[]   = {PG_U,    PG_C,             COMBO_END};
 const uint16_t PROGMEM alttab_combo[]  = {PG_H,    PG_Y,             COMBO_END};
 const uint16_t PROGMEM altesc_combo[]  = {R(PG_A), M(PG_I), I(PG_N), COMBO_END};
 const uint16_t PROGMEM space_combo[]   = {PG_EGRV, PG_H,             COMBO_END};
+const uint16_t PROGMEM workspc_combo[] = {PG_D,    PG_F,             COMBO_END};
 
 combo_t key_combos[] = {
-    [R_BKSPC] = COMBO(bkspc_combo_d, KC_BSPC),
-    [DELETE]  = COMBO(del_combo_d,   KC_DEL),
-    [BK_WORD] = COMBO(bk_word_combo, LCTL(KC_BSPC)), 
-    [L_BKSPC] = COMBO(bkspc_combo_g, KC_BSPC),
-    [HOME]    = COMBO(home_combo,    KC_HOME),
-    [END]     = COMBO(end_combo,     KC_END),
-    [ENTER]   = COMBO(enter_combo,   KC_ENT),
-    [TAB]     = COMBO(tab_combo,     KC_TAB),
-    [ESC]     = COMBO(esc_combo,     KC_ESC),
-    [PANIC]   = COMBO(panic_combo,   KC_NO),
-    [ALTTAB]  = COMBO(alttab_combo,  KC_NO),
-    [ALTESC]  = COMBO(altesc_combo,  LALT(KC_ESC)),
-    [L_SPACE] = COMBO(space_combo,   KC_SPC)
+    [R_BKSPC] = COMBO(bkspc_combo_d,  KC_BSPC),
+    [DELETE]  = COMBO(del_combo_d,    KC_DEL),
+    [BK_WORD] = COMBO(bk_word_combo,  LCTL(KC_BSPC)), 
+    [L_BKSPC] = COMBO(bkspc_combo_g,  KC_BSPC),
+    [HOME]    = COMBO(home_combo,     KC_HOME),
+    [END]     = COMBO(end_combo,      KC_END),
+    [ENTER]   = COMBO(enter_combo,    KC_ENT),
+    [TAB]     = COMBO(tab_combo,      KC_TAB),
+    [ESC]     = COMBO(esc_combo,      KC_ESC),
+    [PANIC]   = COMBO(panic_combo,    KC_NO),
+    [ALTTAB]  = COMBO(alttab_combo,   KC_NO),
+    [ALTESC]  = COMBO(altesc_combo,   LALT(KC_ESC)),
+    [L_SPACE] = COMBO(space_combo,    KC_SPC),
+    [WORKSPC] = COMBO(workspc_combo,  LGUI(KC_PGDN)) 
     };
 
 
@@ -311,6 +317,17 @@ bool process_combo_key_repress(uint16_t combo_index, combo_t *combo, uint8_t key
               return true;
           case PG_H:
               tap_code(KC_TAB);
+              return true;
+        }
+        break;
+
+      case WORKSPC:
+        switch (keycode) {
+          case PG_F:
+              tap_code16(LGUI(KC_PGDN));
+              return true;
+          case PG_D:
+              tap_code16(LGUI(KC_PGUP));
               return true;
         }
         break;
