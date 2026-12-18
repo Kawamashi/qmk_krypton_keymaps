@@ -510,6 +510,10 @@ void get_clever_keycode(uint16_t* ongoing_keycode, keyrecord_t* record) {
           layer_off(_1DK);
           return finish_word((uint16_t[]) {PG_U, PG_J, PG_O, PG_U, PG_R, PG_D, PG_APOS, PG_H, PG_U, PG_I}, 10, ongoing_keycode, record);
 
+        case PG_POIN:
+          // ". enter" SFB
+          return replace_ongoing_key(KC_ENTER, ongoing_keycode, record);
+          
         case PG_LPRN:
           // "();"
           invoke_key(PG_RPRN, record);

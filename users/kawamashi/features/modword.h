@@ -1,7 +1,6 @@
 #pragma once
 
-#include "quantum.h"
-#include "kawamashi.h"
+#include "quantum.h"    // IWYU pragma: keep
 
 // Represents the five states a one-shot key can be in
 typedef enum {

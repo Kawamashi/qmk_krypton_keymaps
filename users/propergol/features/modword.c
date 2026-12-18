@@ -1,4 +1,5 @@
 #include "modword.h"
+#include "propergol.h"
 
 modword_state_t modword_state = idle;
 

@@ -10,3 +10,13 @@ If:
 
 CompileFlags:
   Add: [-include, kawamashi.c]
+  
+
+---
+
+If:
+  PathMatch: users/propergol/.*
+
+CompileFlags:
+  Add:
+    - "-I/home/vincent/Documents/GitHub/qmk_krypton_keymaps/users/propergol"

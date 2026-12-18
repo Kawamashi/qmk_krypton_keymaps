@@ -16,6 +16,8 @@
 
 #pragma once
 
+// IWYU pragma: begin_exports
+
 #include QMK_KEYBOARD_H
 
 #include "layout.h"
@@ -24,6 +26,9 @@
 #include "../../modules/Kawamashi/layer_word/layer_word.h"
 #include "../../modules/Kawamashi/oneshots_on_steroids/oneshots_on_steroids.h"
 #include "../../modules/Kawamashi/clever_keys/clever_keys.h"
+
+
+// IWYU pragma: end_exports
 
 
 enum layers {

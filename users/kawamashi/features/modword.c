@@ -1,4 +1,5 @@
 #include "modword.h"
+#include "kawamashi.h"
 
 modword_state_t modword_state = idle;
 
